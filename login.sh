@@ -76,6 +76,18 @@ while [ \$attempts -gt 0 ]; do
         alias cls='clear'
         alias theme='bash ~/TermIstiack/change.sh'
         alias music='bash ~/TermIstiack/music.sh'
+        alias ai='bash ~/TermIstiack/ai_assist.sh'
+        alias deps='bash ~/TermIstiack/deps.sh'
+        command -v neofetch >/dev/null 2>&1 && alias sysinfo='neofetch' || alias sysinfo='uname -a'
+        command -v bat >/dev/null 2>&1 && alias cat='bat --paging=never'
+        command -v batcat >/dev/null 2>&1 && alias cat='batcat --paging=never'
+        command -v rg >/dev/null 2>&1 && alias grep='rg'
+
+        # Smarter cd via zoxide, if installed (falls back to normal cd otherwise)
+        if command -v zoxide >/dev/null 2>&1; then
+            eval "\$(zoxide init zsh)"
+            alias cd='z'
+        fi
         
         # সুপার UP কমান্ড: সিস্টেম আপডেট + গিটহাব অটো সিঙ্ক (ফাইল ডিলিট/অ্যাড হবে অটোমেটিক)
         alias up='apt update && apt upgrade -y && cd \$HOME/TermIstiack && git fetch --all && git reset --hard origin/main && chmod +x * && cd \$HOME && clear && echo -e "\e[1;32m[✓] System & GitHub Files Sync Complete!\e[0m"'
